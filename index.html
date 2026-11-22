@@ -3,183 +3,149 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Tanawat Sonpum — Graphic Designer with 10 years of experience in Bangkok, TH">
+  <meta name="description" content="Tanawat Sonpum, graphic designer in Bangkok. Ten years of agency work in advertising and social media content.">
   <title>Tanawat Sonpum — Graphic Designer</title>
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
-
-  <!-- Styles -->
+  <link rel="icon" href="images/logo.png">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-  <!-- ══════════════════════════════════════════
-       PRELOADER
-  ══════════════════════════════════════════ -->
-  <div id="preloader" aria-hidden="true">
-    <img class="preloader-logo" src="images/logo.png" alt="TS Logo">
-    <div class="preloader-bar"></div>
-  </div>
+  <a class="skip" href="#work">Skip to work</a>
 
-  <!-- ══════════════════════════════════════════
-       NAVIGATION
-  ══════════════════════════════════════════ -->
-  <nav id="nav" role="navigation" aria-label="Main navigation">
-    <a class="nav-logo" href="index.html" aria-label="Home">
-      <img src="images/logo.png" alt="TS">
+  <div class="spine" aria-hidden="true"></div>
+  <div class="ghost ghost-l" aria-hidden="true">tanawat</div>
+  <div class="ghost ghost-r" aria-hidden="true">sonpum</div>
+
+  <header class="bar">
+    <a class="bar-mark" href="index.html" aria-label="Tanawat Sonpum, home">
+      <img src="images/logo.png" alt="" width="24" height="24">
     </a>
-    <ul class="nav-links">
-      <li><a href="#work">Work</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button id="nav-hamburger" class="nav-hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-mobile-overlay">
-      <span class="ham-line"></span>
-      <span class="ham-line"></span>
-      <span class="ham-line"></span>
-    </button>
-  </nav>
+    <nav aria-label="Main">
+      <ul class="bar-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <!-- Mobile full-screen menu -->
-  <div id="nav-mobile-overlay" class="nav-mobile-overlay" aria-hidden="true" role="dialog" aria-label="Navigation menu">
-    <ul class="nav-mobile-list">
-      <li><a href="#work"    class="nav-mobile-link">Work</a></li>
-      <li><a href="#about"   class="nav-mobile-link">About</a></li>
-      <li><a href="#contact" class="nav-mobile-link">Contact</a></li>
-    </ul>
-    <p class="nav-mobile-footer">Tanawat Sonpum · Graphic Designer</p>
-  </div>
-
-  <!-- ══════════════════════════════════════════
-       HERO
-  ══════════════════════════════════════════ -->
-  <section id="hero" aria-label="Introduction">
-
-    <!-- atmospheric blobs -->
-    <div class="glow-blob glow-blob-1" aria-hidden="true"></div>
-    <div class="glow-blob glow-blob-2" aria-hidden="true"></div>
-
-    <div class="hero-content">
-      <p class="hero-eyebrow" data-owner-role></p>
-      <h1 class="hero-title" data-owner-name></h1>
-      <p class="hero-tagline" data-owner-tagline></p>
-      <div class="hero-cta">
-        <a href="#work" class="hero-cta-primary">
-          View Work
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16" aria-hidden="true">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </a>
-        <a href="#contact" class="hero-cta-secondary">Get in Touch</a>
+  <main>
+    <!-- Hero: staircase type around the spine -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-top">
+        <p class="note note-left rise">Graphic<br>Designer</p>
+        <div>
+          <p class="note note-top rise">Based in Bangkok<br>Working at Insightout</p>
+          <h1 id="hero-title" class="stair">
+            <span class="s">Tanawat</span>
+            <span class="s">Sonpum</span>
+          </h1>
+        </div>
       </div>
-    </div>
+    </section>
 
+    <section class="lead" aria-label="What I do">
+      <p class="stair" aria-label="Graphic design, social content and motion.">
+        <span class="s at-left">Graphic</span>
+        <span class="s at-left">design,</span>
+        <span class="s at-spine">social</span>
+        <span class="s at-spine">content</span>
+        <span class="s at-in">&amp; motion.</span>
+      </p>
+    </section>
 
-  <!-- Info block: right side visual anchor -->
-  <div class="hero-info" id="hero-info" aria-hidden="true">
-    <div class="hero-info-item">
-      <span class="hero-info-num">10+</span>
-      <span class="hero-info-label">Years Exp.</span>
-    </div>
-    <div class="hero-info-item">
-      <span class="hero-info-num" id="hero-brand-count"></span>
-      <span class="hero-info-label">Brands</span>
-    </div>
-    <div class="hero-info-item">
-      <span class="hero-info-num hero-info-city">BKK</span>
-      <span class="hero-info-label">Bangkok, TH</span>
-    </div>
-    <div class="hero-info-avail">
-      <span class="hero-info-dot"></span>Available for work
-    </div>
-  </div>
-
-  <div class="hero-scroll" aria-hidden="true">
-      <div class="hero-scroll-line"></div>
-      <span class="hero-scroll-text">Scroll</span>
-    </div>
-
-
-  </section>
-
-  <!-- ══════════════════════════════════════════
-       WORK — BRANDS GRID
-  ══════════════════════════════════════════ -->
-  <section id="work" aria-label="Selected work">
-    <div class="work-header">
-      <div>
-        <p class="section-label">Selected Work</p>
-        <h2 class="section-title section-reveal">Brand Projects</h2>
+    <!-- Work: images fly out of the centre as you scroll -->
+    <section id="work" class="fly" aria-labelledby="fly-title">
+      <div class="fly-stage">
+        <h2 id="fly-title" class="fly-title">
+          <span class="fly-a">Work</span>
+          <span class="fly-b">2016–26</span>
+        </h2>
+        <ul class="fly-field" id="fly-field"></ul>
       </div>
-    </div>
+    </section>
 
-    <!-- cards injected by JS -->
-    <div class="brands-grid" id="brands-grid" role="list"></div>
-  </section>
+    <section class="intro-text">
+      <p class="note-text rise" id="bio"></p>
+    </section>
 
-  <!-- ══════════════════════════════════════════
-       ABOUT
-  ══════════════════════════════════════════ -->
-  <section id="about" aria-label="About">
-    <div class="about-left">
-      <p class="section-label">About</p>
-      <h2 class="about-quote section-reveal" data-about-quote></h2>
-    </div>
-    <div class="about-right">
-      <p class="about-bio section-reveal" data-about-bio></p>
-      <div class="about-skills section-reveal" id="about-skills"></div>
-    </div>
-  </section>
+    <!-- All works: one strip per brand, images drift with the scroll -->
+    <section id="all-works" class="works" aria-labelledby="works-title">
+      <h2 id="works-title" class="stair stair-sm">
+        <span class="s at-spine">All</span>
+        <span class="s at-in">works</span>
+      </h2>
+      <ol class="strips" id="strips"></ol>
+    </section>
 
-  <!-- ══════════════════════════════════════════
-       CONTACT
-  ══════════════════════════════════════════ -->
-  <section id="contact" aria-label="Contact">
-    <div class="glow-blob contact-glow" aria-hidden="true"></div>
-    <p class="section-label section-reveal">Contact</p>
-    <h2 class="contact-heading section-reveal">
-      <span class="contact-bold">LET'S</span>
-      <em class="contact-italic">work together.</em>
+    <!-- Experience: thin-row table -->
+    <section id="experience" class="table-sec" aria-labelledby="cv-title">
+      <h2 id="cv-title" class="stair stair-sm">
+        <span class="s at-left">Experience</span>
+        <span class="s at-spine">&amp; Education</span>
+      </h2>
+
+      <table class="ledger">
+        <caption class="sr-only">Work experience</caption>
+        <tbody>
+          <tr class="is-now rise"><th scope="row">’24–now</th><td>Insightout Service Agency</td><td>Graphic Design</td><td>Bangkok</td></tr>
+          <tr class="rise"><th scope="row">’21–’24</th><td>The Trillion Co., Ltd.</td><td>Graphic Design</td><td></td></tr>
+          <tr class="rise"><th scope="row">’19–’21</th><td>Di Ad Group (Asia Pacific) Co., Ltd.</td><td>Graphic Design</td><td></td></tr>
+          <tr class="rise"><th scope="row">’17–’18</th><td>Garena Online (Thailand) Co., Ltd.</td><td>Graphic Design</td><td>Content Editor</td></tr>
+          <tr class="rise"><th scope="row">’16–’17</th><td>Zap-Interactive Co., Ltd.</td><td>Graphic Design</td><td>Website, Video</td></tr>
+        </tbody>
+      </table>
+
+      <table class="ledger">
+        <caption class="sr-only">Education</caption>
+        <tbody>
+          <tr class="rise"><th scope="row">’12–’16</th><td>Suan Dusit University</td><td>B.Sc. Management Sciences</td><td>Business Computer</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Tools -->
+    <section id="tools" class="table-sec" aria-labelledby="tools-title">
+      <h2 id="tools-title" class="stair stair-sm">
+        <span class="s at-in">Tools</span>
+      </h2>
+      <table class="ledger">
+        <caption class="sr-only">Tools by discipline</caption>
+        <tbody>
+          <tr class="rise"><th scope="row">Design</th><td colspan="3">Photoshop, Illustrator</td></tr>
+          <tr class="rise"><th scope="row">Motion</th><td colspan="3">After Effects</td></tr>
+          <tr class="rise"><th scope="row">Video</th><td colspan="3">Premiere Pro, CapCut</td></tr>
+          <tr class="rise"><th scope="row">AI</th><td colspan="3">AI Tools</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Close -->
+  <footer id="contact" class="close" aria-labelledby="close-title">
+    <h2 id="close-title" class="stair">
+      <span class="s at-spine">Always</span>
+      <span class="s at-in">learning.</span>
+      <span class="s at-left">Always</span>
+      <span class="s at-spine">making.</span>
     </h2>
-    <a class="contact-email section-reveal" href="mailto:tanawat00@outlook.com" data-owner-email></a>
-    <p class="contact-phone section-reveal">
-      <a href="tel:0959344239" data-owner-phone></a>
-    </p>
-  </section>
-
-  <!-- ══════════════════════════════════════════
-       FOOTER
-  ══════════════════════════════════════════ -->
-  <footer id="footer" role="contentinfo">
-    <span class="footer-logo">Tanawat Sonpum</span>
-    <ul class="footer-links">
-      <li><a href="#work">Work</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <p class="footer-copy">&copy; <span id="footer-year"></span> All rights reserved.</p>
+    <div class="close-contact">
+      <p class="rise">Open to full-time roles</p>
+      <p class="muted rise">Write directly to:</p>
+      <a class="close-mail rise" href="mailto:tanawat00@outlook.com">tanawat00@outlook.com</a>
+      <ul class="close-links rise">
+        <li><a href="tel:0959344239">095-934-4239</a></li>
+        <li><a href="https://instagram.com/zerol_xi" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://line.me/ti/p/~darkzero000" target="_blank" rel="noopener">LINE</a></li>
+      </ul>
+    </div>
+    <p class="wordmark letters" data-fit aria-hidden="true">tanawat sonpum</p>
+    <p class="close-foot">© <span class="year"></span></p>
   </footer>
 
-  <!-- ══════════════════════════════════════════
-       SCRIPTS
-  ══════════════════════════════════════════ -->
-  <!-- GSAP -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-  <!-- Portfolio data & logic -->
   <script src="js/data.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/interactive.js"></script>
-
-  <script>
-    // footer year
-    document.getElementById('footer-year').textContent = new Date().getFullYear();
-  </script>
-
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

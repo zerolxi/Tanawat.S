@@ -3,171 +3,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Brand — Portfolio</title>
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
-
-  <!-- Styles -->
+  <title>Work — Tanawat Sonpum</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-  <!-- ══════════════════════════════════════════
-       NAVIGATION
-  ══════════════════════════════════════════ -->
-  <nav id="nav" role="navigation" aria-label="Main navigation">
-    <a class="nav-logo" href="index.html">
-      <img src="images/logo.png" alt="TS">
+  <a class="skip" href="#gallery">Skip to images</a>
+
+  <div class="spine" aria-hidden="true"></div>
+  <div class="ghost ghost-l" aria-hidden="true">tanawat</div>
+  <div class="ghost ghost-r" aria-hidden="true">sonpum</div>
+
+  <header class="bar">
+    <a class="bar-mark" href="index.html" aria-label="Tanawat Sonpum, home">
+      <img src="images/logo.png" alt="" width="24" height="24">
     </a>
+    <nav aria-label="Project">
+      <ul class="bar-links">
+        <li><a href="index.html#all-works">All works</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <div style="display:flex;align-items:center;gap:40px;">
-      <span id="brand-counter" class="brand-counter"></span>
-      <button id="nav-back" class="nav-back" aria-label="Back to portfolio">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M19 12H5M12 5l-7 7 7 7"/>
-        </svg>
-        All Work
-      </button>
-    </div>
-  </nav>
-
-  <!-- ══════════════════════════════════════════
-       BRAND HERO — Split layout
-  ══════════════════════════════════════════ -->
-  <section id="brand-hero" aria-label="Brand overview">
-
-    <!-- Left: cover image -->
-    <div class="brand-hero-cover">
-      <img id="brand-cover-img" src="" alt="">
-    </div>
-
-    <!-- Right: brand info -->
-    <div class="brand-hero-info">
-      <!-- atmospheric blobs on info side -->
-      <div class="glow-blob glow-blob-1" aria-hidden="true"></div>
-      <div class="glow-blob glow-blob-2" aria-hidden="true"></div>
-
-      <div class="brand-hero-info-inner">
-        <p class="brand-hero-eyebrow" id="brand-eyebrow"></p>
-        <h1 class="brand-hero-title" id="brand-title"></h1>
-        <p class="brand-hero-desc" id="brand-desc"></p>
-        <div class="brand-hero-meta" id="brand-meta">
-          <div id="brand-tags" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
-          <span class="brand-hero-year" id="brand-year"></span>
-        </div>
+  <main>
+    <section class="brand-intro" aria-labelledby="brand-title">
+      <h1 id="brand-title" class="stair"></h1>
+      <div class="brand-info">
+        <dl class="facts rise">
+          <div><dt>Scope</dt><dd id="brand-scope"></dd></div>
+          <div><dt>Output</dt><dd id="brand-output"></dd></div>
+          <div><dt>Year</dt><dd id="brand-year"></dd></div>
+          <div><dt>Project</dt><dd id="brand-index"></dd></div>
+        </dl>
+        <p class="brand-desc rise" id="brand-desc"></p>
       </div>
-    </div>
+    </section>
 
-  </section>
+    <section id="gallery" class="gallery" aria-label="Images">
+      <ul class="gallery-cols" id="gallery-list"></ul>
+    </section>
 
-  <!-- ══════════════════════════════════════════
-       GALLERY
-  ══════════════════════════════════════════ -->
-  <section id="gallery" aria-label="Project gallery">
-    <p class="gallery-count" id="gallery-count"></p>
-
-    <!-- loading indicator — hidden after masonry runs -->
-    <div id="gallery-loader" class="gallery-loader" aria-hidden="true">
-      <div class="gallery-loader-dot"></div>
-      <div class="gallery-loader-dot"></div>
-      <div class="gallery-loader-dot"></div>
-    </div>
-
-    <!-- items injected by JS -->
-    <div class="gallery-grid" id="gallery-grid" role="list"></div>
-  </section>
-
-  <!-- ══════════════════════════════════════════
-       VIDEO SECTION
-  ══════════════════════════════════════════ -->
-  <section id="video-section" aria-label="Project videos">
-    <p class="section-label">Videos</p>
-    <p class="video-count" id="video-count"></p>
-    <div class="video-grid" id="video-grid"></div>
-  </section>
-
-  <!-- ══════════════════════════════════════════
-       CASE STUDY
-  ══════════════════════════════════════════ -->
-  <section id="case-study" aria-label="Project details">
-    <div class="case-meta">
-      <div class="case-block">
-        <p class="case-label">Scope</p>
-        <div id="case-scope" class="case-scope-list"></div>
+    <section id="videos" class="videos" aria-labelledby="videos-title" hidden>
+      <div class="section-head rise">
+        <h2 id="videos-title">Videos</h2>
+        <p id="videos-count"></p>
       </div>
-      <div class="case-block">
-        <p class="case-label">Output</p>
-        <p class="case-value" id="case-output"></p>
-      </div>
-      <div class="case-block">
-        <p class="case-label">Year</p>
-        <p class="case-value" id="case-year"></p>
-      </div>
+      <ul class="video-grid" id="video-list"></ul>
+    </section>
+
+    <nav class="next" aria-label="Next project">
+      <a id="next-link" href="#">
+        <span class="note next-label muted rise">Next project</span>
+        <span class="stair" id="next-name"></span>
+      </a>
+    </nav>
+  </main>
+
+  <footer id="contact" class="close" aria-label="Contact">
+    <div class="close-contact">
+      <p class="rise">Open to full-time roles</p>
+      <p class="muted rise">Write directly to:</p>
+      <a class="close-mail rise" href="mailto:tanawat00@outlook.com">tanawat00@outlook.com</a>
+      <ul class="close-links rise">
+        <li><a href="tel:0959344239">095-934-4239</a></li>
+        <li><a href="https://instagram.com/zerol_xi" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://line.me/ti/p/~darkzero000" target="_blank" rel="noopener">LINE</a></li>
+      </ul>
     </div>
-    <div class="case-brief">
-      <p class="case-label">Overview</p>
-      <p id="case-brief-text"></p>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════════════
-       LIGHTBOX
-  ══════════════════════════════════════════ -->
-  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
-    <div class="lightbox-inner">
-      <button class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M18 6L6 18M6 6l12 12"/>
-        </svg>
-      </button>
-      <img class="lightbox-img" id="lightbox-img" src="" alt="">
-    </div>
-
-    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M15 18l-6-6 6-6"/>
-      </svg>
-    </button>
-
-    <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M9 18l6-6-6-6"/>
-      </svg>
-    </button>
-
-    <div class="lightbox-counter" id="lightbox-counter" aria-live="polite"></div>
-  </div>
-
-  <!-- ══════════════════════════════════════════
-       FOOTER (minimal)
-  ══════════════════════════════════════════ -->
-  <footer id="footer" role="contentinfo">
-    <span class="footer-logo nav-logo"></span>
-    <ul class="footer-links">
-      <li><a href="index.html#work">Work</a></li>
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-    </ul>
-    <p class="footer-copy">&copy; <span id="footer-year"></span> All rights reserved.</p>
+    <p class="close-foot">© <span class="year"></span> Tanawat Sonpum</p>
   </footer>
 
-  <!-- ══════════════════════════════════════════
-       SCRIPTS
-  ══════════════════════════════════════════ -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <dialog class="viewer" id="viewer" aria-label="Image viewer">
+    <img class="viewer-img" id="viewer-img" alt="">
+    <p class="viewer-count" id="viewer-count" aria-live="polite"></p>
+    <button class="viewer-btn viewer-close" id="viewer-close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+    </button>
+    <button class="viewer-btn viewer-prev" id="viewer-prev" type="button" aria-label="Previous image">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 4l-8 8 8 8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+    </button>
+    <button class="viewer-btn viewer-next" id="viewer-next" type="button" aria-label="Next image">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 4l8 8-8 8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+    </button>
+  </dialog>
 
   <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
   <script src="js/brand.js"></script>
-  <script src="js/interactive.js"></script>
-
-  <script>
-    document.getElementById('footer-year').textContent = new Date().getFullYear();
-  </script>
-
 </body>
 </html>
