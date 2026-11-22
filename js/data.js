@@ -4,6 +4,7 @@
    To add images to a brand: upload the next numbered file(s) to its
    folder, then raise that brand's `count`. Files that are not .jpg
    are listed in `ext` by number, e.g. ext: { 5: 'gif', 30: 'png' }.
+   To hide an image without deleting it, list its number in `skip`.
    ============================================================ */
 const BASE = "https://raw.githubusercontent.com/zerolxi/Tanawat.S/main/images";
 
@@ -26,7 +27,7 @@ const CONFIG = {
 const BRANDS = [
   {
     id: "samsung", name: "Samsung", folder: "01-samsung", prefix: "samsung",
-    count: 44, ext: {},
+    count: 44, ext: {}, skip: [4],
     cover: "samsung-01.jpg",
     tags: ["Social Media", "Key Visual", "Print Ads"],
     year: "2024",
@@ -136,8 +137,7 @@ const BRANDS = [
 
 /* Build each brand's file list from folder + count + ext */
 BRANDS.forEach(b => {
-  b.files = Array.from({ length: b.count }, (_, i) => {
-    const n = i + 1;
-    return { name: `${b.prefix}-${String(n).padStart(2, '0')}.${b.ext[n] || 'jpg'}`, type: 'image' };
-  });
+  b.files = Array.from({ length: b.count }, (_, i) => i + 1)
+    .filter(n => !(b.skip || []).includes(n))
+    .map(n => ({ name: `${b.prefix}-${String(n).padStart(2, '0')}.${b.ext[n] || 'jpg'}`, type: 'image' }));
 });
