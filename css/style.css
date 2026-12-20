@@ -99,7 +99,8 @@ main, footer { position: relative; z-index: 2; }
 /* sections with a paper ground hide the line: the work, the tables, the wordmark */
 .fly, .works, .table-sec, .gallery, .videos, .wordmark { position: relative; background: var(--paper); }
 .ghost {
-  position: fixed; bottom: 0.02em; z-index: 0;
+  position: fixed; bottom: 0.02em;
+  z-index: -1; /* behind everything, like the line: paper-ground sections (the work) hide it */
   font-size: 9vw; font-weight: 600;
   letter-spacing: -0.05em; line-height: 1;
   color: var(--ghost);
