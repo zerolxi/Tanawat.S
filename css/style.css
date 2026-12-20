@@ -259,7 +259,7 @@ main, footer { position: relative; z-index: 2; }
   padding: clamp(64px, 10vw, 140px) var(--pad) clamp(48px, 6vw, 96px) var(--right);
 }
 
-/* ------------------------------------------------ all works: strips with parallax */
+/* ------------------------------------------------ clients: strips with parallax */
 /* top padding: the line stops well above the heading instead of touching it */
 .works { padding: clamp(48px, 6vw, 84px) 0 clamp(96px, 14vw, 180px); }
 .works .stair { margin-bottom: clamp(24px, 3vw, 48px); }
