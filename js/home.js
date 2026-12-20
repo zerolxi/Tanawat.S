@@ -39,7 +39,8 @@ function renderFly() {
 function renderStrips() {
   const list = document.getElementById('strips');
   BRANDS.forEach((b, bi) => {
-    const pics = b.files.slice(0, STRIP_COUNT);
+    const pics = (b.files.length ? b.files : b.posters).slice(0, STRIP_COUNT);
+    const works = b.files.length + b.videos.length;
     const href = `brand.html?id=${encodeURIComponent(b.id)}`;
     const li = document.createElement('li');
     li.className = 'strip';
@@ -47,9 +48,9 @@ function renderStrips() {
       <a class="strip-head rise" href="${href}">
         <h3 class="strip-name">${b.name}</h3>
         <span class="strip-meta">${b.tags[0]}, ${b.year}</span>
-        <span class="strip-num">${b.files.length} works</span>
+        <span class="strip-num">${works} works</span>
       </a>
-      <a class="strip-imgs" href="${href}" aria-label="${b.name}, view all ${b.files.length} works" tabindex="-1">
+      <a class="strip-imgs" href="${href}" aria-label="${b.name}, view all ${works} works" tabindex="-1">
         ${pics.map((f, i) => `
           <span class="strip-img reveal" style="--i:${i}" data-speed="${[0.06, -0.04, 0.09, -0.02][i % 4]}">
             <img src="${src(b.folder, f.name)}" alt="" width="1040" height="1040"

@@ -6,20 +6,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const brand = BRANDS[idx];
   const images = brand.files.filter(f => f.type === 'image');
-  const videos = brand.youtubeIds || [];
+  /* local mp4 files first, then YouTube */
+  const videos = [
+    ...brand.videos.map(file => ({ file })),
+    ...(brand.youtubeIds || []).map(yt => ({ yt })),
+  ];
 
   document.title = `${brand.name} — Tanawat Sonpum`;
   stairName(document.getElementById('brand-title'), brand.name);
   document.getElementById('brand-desc').textContent = brand.description || '';
   document.getElementById('brand-scope').textContent = brand.tags.join(', ');
   document.getElementById('brand-year').textContent = brand.year;
-  const out = [`${images.length} images`];
+  const out = images.length ? [`${images.length} images`] : [];
   if (videos.length) out.push(`${videos.length} video${videos.length > 1 ? 's' : ''}`);
   document.getElementById('brand-output').textContent = out.join(', ');
   document.getElementById('brand-index').textContent =
     `${String(idx + 1).padStart(2, '0')} of ${String(BRANDS.length).padStart(2, '0')}`;
 
   /* gallery */
+  if (!images.length) document.getElementById('gallery').hidden = true;
   const list = document.getElementById('gallery-list');
   images.forEach((f, i) => {
     const li = document.createElement('li');
@@ -59,27 +64,36 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'ArrowLeft') show(current - 1);
   });
 
-  /* videos: thumbnail first, YouTube loads on click */
+  /* videos: thumbnail first, the player loads on click */
   if (videos.length) {
     document.getElementById('videos').hidden = false;
     document.getElementById('videos-count').textContent = `${videos.length} video${videos.length > 1 ? 's' : ''}`;
     const vList = document.getElementById('video-list');
-    videos.forEach((vid, i) => {
+    /* vertical mp4s get a tighter grid when the brand has no YouTube videos */
+    if (!brand.youtubeIds?.length) vList.classList.add('is-tall');
+    videos.forEach((v, i) => {
       const li = document.createElement('li');
-      li.className = 'video-item';
+      li.className = v.file ? 'video-item is-tall' : 'video-item';
+      const thumb = v.file
+        ? src(brand.folder, v.file.replace(/\.mp4$/, '.jpg'))
+        : `https://img.youtube.com/vi/${v.yt}/hqdefault.jpg`;
       li.innerHTML = `
         <button type="button" aria-label="Play video ${i + 1}">
-          <img src="https://img.youtube.com/vi/${vid}/hqdefault.jpg" alt="" loading="lazy">
+          <img src="${thumb}" alt="" loading="lazy">
           <span class="video-play">
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
             Play
           </span>
         </button>`;
       li.querySelector('button').addEventListener('click', () => {
-        li.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0"
-          title="${brand.name}, video ${i + 1}"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen></iframe>`;
+        li.innerHTML = v.file
+          ? `<video src="${videoSrc(brand.folder, v.file)}" poster="${thumb}"
+              controls autoplay playsinline preload="auto"
+              aria-label="${brand.name}, video ${i + 1}"></video>`
+          : `<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0"
+              title="${brand.name}, video ${i + 1}"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>`;
       });
       vList.appendChild(li);
     });

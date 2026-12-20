@@ -5,6 +5,8 @@
    folder, then raise that brand's `count`. Files that are not .jpg
    are listed in `ext` by number, e.g. ext: { 5: 'gif', 30: 'png' }.
    To hide an image without deleting it, list its number in `skip`.
+   Video files (720p mp4) sit in the same folder, listed in `videos`;
+   each needs a poster frame with the same name ending in .jpg.
    ============================================================ */
 const BASE = "https://raw.githubusercontent.com/zerolxi/Tanawat.S/main/images";
 
@@ -36,7 +38,7 @@ const BRANDS = [
   },
   {
     id: "scb", name: "SCBX Next Tech", folder: "02-scb", prefix: "scb",
-    count: 11, ext: {},
+    count: 17, ext: {},
     cover: "scb-01.jpg",
     tags: ["Infographic", "Social Media", "Digital"],
     year: "2024",
@@ -45,7 +47,7 @@ const BRANDS = [
   },
   {
     id: "art-dna", name: "ART DNA", folder: "03-art-dna", prefix: "art-dna",
-    count: 8, ext: {},
+    count: 11, ext: {},
     cover: "art-dna-01.jpg",
     tags: ["Social Media", "Art Direction", "Video"],
     year: "2024",
@@ -54,7 +56,7 @@ const BRANDS = [
   },
   {
     id: "energea", name: "Energea", folder: "04-energea", prefix: "energea",
-    count: 19, ext: {},
+    count: 22, ext: {},
     cover: "energea-09.jpg",
     tags: ["Social Media", "Lifestyle", "Minimal"],
     year: "2024",
@@ -99,7 +101,7 @@ const BRANDS = [
   },
   {
     id: "kamyn", name: "KAMYN", folder: "09-kamyn", prefix: "kamyn",
-    count: 2, ext: {},
+    count: 6, ext: {},
     cover: "kamyn-02.jpg",
     tags: ["Social Media", "Health & Wellness", "Digital"],
     year: "2024",
@@ -133,6 +135,26 @@ const BRANDS = [
     youtubeIds: [],
     description: "Social media content for Anessa, promoting the brand's sunscreen product line. Created visuals that communicate sun protection benefits while maintaining the brand's clean and premium aesthetic across digital channels.",
   },
+  {
+    id: "jrk-expert", name: "JRK Expert", folder: "14-jrk-expert", prefix: "jrk-expert",
+    count: 5, ext: {},
+    cover: "jrk-expert-01.jpg",
+    tags: ["Social Media", "Product Content", "Video"],
+    year: "2026",
+    youtubeIds: [],
+    videos: ["jrk-expert-v01.mp4"],
+    description: "Social media content for JRK Expert by Jorakay, a maker of uPVC tile trims and stair nosings with Microban protection. Turned practical product benefits — anti-slip safety, edge protection, and matching trim colours to a room — into clear, home-friendly visuals, extended into short-form video.",
+  },
+  {
+    id: "lamoon-baby", name: "Lamoon Baby", folder: "15-lamoon-baby", prefix: "lamoon-baby",
+    count: 0, ext: {},
+    cover: "lamoon-baby-v01.jpg",
+    tags: ["Video", "Health & Wellness", "Social Media"],
+    year: "2026",
+    youtubeIds: [],
+    videos: ["lamoon-baby-v01.mp4", "lamoon-baby-v02.mp4"],
+    description: "Short-form video content for Lamoon Baby and its kids’ vitamin line, Lamoon Vita. Explained the ingredients behind each formula — such as algae-based DHA and Sambucus — in a warm, easy-to-follow way for parents of young children.",
+  },
 ];
 
 /* Build each brand's file list from folder + count + ext */
@@ -140,4 +162,12 @@ BRANDS.forEach(b => {
   b.files = Array.from({ length: b.count }, (_, i) => i + 1)
     .filter(n => !(b.skip || []).includes(n))
     .map(n => ({ name: `${b.prefix}-${String(n).padStart(2, '0')}.${b.ext[n] || 'jpg'}`, type: 'image' }));
+  b.videos = b.videos || [];
+  /* poster frames stand in for images on the home page when a brand has none */
+  b.posters = b.videos.map(v => ({ name: v.replace(/\.mp4$/, '.jpg'), type: 'image' }));
 });
+
+/* Video files are served by the site itself, not raw GitHub, so they stream */
+function videoSrc(folder, file) {
+  return `images/${folder}/${file}`;
+}
