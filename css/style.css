@@ -262,7 +262,7 @@ main, footer { position: relative; z-index: 2; }
 /* ------------------------------------------------ all works: strips with parallax */
 /* top padding: the line stops well above the heading instead of touching it */
 .works { padding: clamp(48px, 6vw, 84px) 0 clamp(96px, 14vw, 180px); }
-.works .stair { margin-bottom: clamp(48px, 6vw, 96px); }
+.works .stair { margin-bottom: clamp(24px, 3vw, 48px); }
 .strips { display: grid; gap: clamp(56px, 7vw, 112px); padding: 0 var(--pad); }
 
 .strip-head {
