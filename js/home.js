@@ -116,12 +116,14 @@ function initScrollMotion() {
     }
 
     if (!still.matches) {
-      // closing statement: lines slide in from alternating sides and settle at mid-screen
+      // closing statement: each line slides in from its own side of the spine (never across it)
+      // and has settled by the time the whole title is on screen
       const cr = closeTitle.getBoundingClientRect();
       if (cr.top < vh && cr.bottom > 0) {
-        const q = clamp((vh - cr.top) / (vh * 0.55));
-        closeLines.forEach((s, i) => {
-          const dir = i % 2 ? -1 : 1;
+        const q = clamp((vh - cr.top) / cr.height);
+        closeLines.forEach(s => {
+          // left of the line = an at-left line that CSS pulls back with `translate` (wide screens)
+          const dir = getComputedStyle(s).translate !== 'none' ? -1 : 1;
           s.style.transform = `translate3d(${(1 - q) * dir * vw * 0.16}px, 0, 0)`;
         });
       }

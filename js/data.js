@@ -35,13 +35,13 @@ const BRANDS = [
     description: "A 4-year collaboration with Samsung Thailand, covering social media content, key visuals, banners, and print ads across the Galaxy A Series, Tab, Watch, Buds, and home appliance lines. Responsible for translating product launches into clear, on-brand visuals that perform across digital and print channels — building an extensive content library over the years.",
   },
   {
-    id: "scb", name: "SCB", folder: "02-scb", prefix: "scb",
+    id: "scb", name: "SCBX Next Tech", folder: "02-scb", prefix: "scb",
     count: 11, ext: {},
     cover: "scb-01.jpg",
     tags: ["Infographic", "Social Media", "Digital"],
     year: "2024",
     youtubeIds: [],
-    description: "Social media infographic design for SCB Next Tech, a knowledge-sharing page covering AI trends, marketing insights, productivity tips, and personal finance. Focused on transforming complex topics into clear, visually engaging content for a broad digital audience.",
+    description: "Social media infographic design for SCBX Next Tech, a knowledge-sharing page covering AI trends, marketing insights, productivity tips, and personal finance. Focused on transforming complex topics into clear, visually engaging content for a broad digital audience.",
   },
   {
     id: "art-dna", name: "ART DNA", folder: "03-art-dna", prefix: "art-dna",

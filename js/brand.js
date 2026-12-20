@@ -93,13 +93,13 @@ document.addEventListener('DOMContentLoaded', () => {
   observeReveal();
 });
 
-/* Set a name as stair lines around the spine: one word per line, long words step left */
+/* Set a name as stair lines right of the spine: one word per line, alternating steps */
 function stairName(el, name) {
   const steps = ['at-spine', 'at-in'];
   el.innerHTML = '';
   name.split(' ').forEach((word, i) => {
     const s = document.createElement('span');
-    s.className = `s ${word.length > 8 ? 'at-left' : steps[i % steps.length]}`;
+    s.className = `s ${steps[i % steps.length]}`;
     s.textContent = word;
     el.appendChild(s);
   });
